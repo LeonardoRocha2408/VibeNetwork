@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppState } from "../useAppStore";
-import PostCard from "../../components/posts";
+import PostCard from "../../components/post/posts";
 
 export default function HomePage() {
     const { user, session } = useAppState();
@@ -20,7 +20,6 @@ export default function HomePage() {
                     },
                     body: JSON.stringify({
                         UserId: user?.id,
-                        FollowedsCount: user?.followedCount,
                         Page: page + 1
                     })
                 });
@@ -41,7 +40,7 @@ export default function HomePage() {
     }, [session?.accessToken])
 
     return (
-        <div className="h-screen w-screen overflow-x-hidden">
+        <div className="h-screen w-full overflow-x-hidden">
             <PostCard posts={posts} userId={user?.id} accessToken={session?.accessToken}/>
         </div>
     );

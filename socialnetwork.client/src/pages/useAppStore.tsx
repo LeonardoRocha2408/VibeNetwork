@@ -8,8 +8,6 @@ export const userSchema = z.object({
     username: z.string().nullable(),
     displayName: z.string().nullable(),
     profilePictureUrl: z.string(),
-    followersCount: z.int32(),
-    followedCount: z.int32(),
     role: z.enum(["User", "Admin"])
 });
 

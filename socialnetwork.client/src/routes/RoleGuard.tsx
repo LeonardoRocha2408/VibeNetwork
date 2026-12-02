@@ -7,10 +7,11 @@ interface RoleGuardProps {
 }
 
 export function RoleGuard({allowedRoles}: RoleGuardProps) {
-    const {user, session} = useAppState();;
+    const {user, session, logout} = useAppState();;
     const location = useLocation();
 
     if (!session?.accessToken || !user || session.expireAt < new Date()) {
+        logout();
         return <Navigate to="/login" state={{from: location}} replace/>
     }
     if (allowedRoles && !allowedRoles.includes(user.role)) {

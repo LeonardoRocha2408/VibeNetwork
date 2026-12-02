@@ -33,7 +33,6 @@ public class GetFeedQueryHandler(
             record => Guid.Parse(record["PostId"].As<string>())
         )).ToHashSet();
 
-        // Busca os usuários que o usuário atual segue
         var result = await session.RunAsync(
             """
             MATCH (u:User {id: $userId})-[:FOLLOWS]->(f:User)
@@ -106,13 +105,11 @@ public class GetFeedQueryHandler(
 
         var allPosts = popularPosts.Concat(normalPosts).Distinct().ToList();
 
-        // Marca quais posts foram curtidos pelo usuário
         foreach (var post in allPosts)
         {
             post.AlreadyLiked = likedPosts.Contains(post.Id);
         }
 
-        // Fallback: busca posts diretamente no banco
         if (request.FollowedsCount == 0 || allPosts.Count == 0)
         {
             var posts = await db.Posts
@@ -124,6 +121,7 @@ public class GetFeedQueryHandler(
                 {
                     Id = p.Id,
                     UserDisplayName = p.Author.DisplayName,
+                    CreatedAt = p.CreatedAt,
                     Content = p.Content,
                     CommentsCount = p.CommentsCount,
                     LikesCount = p.LikesCount

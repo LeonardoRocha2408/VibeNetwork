@@ -42,7 +42,7 @@ public class LikePostHandler(IDriver neo, AppDbContext db) : IRequestHandler<Lik
                 """
                 MATCH (u:User {id: $userId})
                 MATCH (p:Post {id: $postId})
-                CREATE (u)-[:LIKED]->(p)
+                MERGE (u)-[:LIKED]->(p)
                 """, new
                 {
                     userId = request.UserId.ToString(),

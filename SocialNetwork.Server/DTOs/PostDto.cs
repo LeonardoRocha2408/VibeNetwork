@@ -3,6 +3,7 @@ public class PostDto
 {
     public Guid Id { get; set; }
     public string UserDisplayName { get; set; } = string.Empty;
+    public DateTimeOffset CreatedAt { get; set; }
     public string Content { get; set; } = string.Empty;
     public bool AlreadyLiked { get; set; }
     public int CommentsCount { get; set; }
