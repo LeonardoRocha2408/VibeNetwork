@@ -7,6 +7,7 @@ import { GuestGuard } from "./routes/GuestGuard";
 import { useAppState } from "./pages/useAppStore";
 import ProtectedLayout from "./routes/ProtectedLayout";
 import TokenRefreshManager from "./routes/TokenRefreshManager";
+import ProfileScreen from "./pages/profile-screen/profile-screen";
 
 export default function App() {
     const { theme } = useAppState();
@@ -32,6 +33,11 @@ export default function App() {
                                 element={<HomePage />}
                             />
                         </Route>
+                        
+                        <Route
+                            path="user/:userId" 
+                            element={<ProfileScreen />}
+                        />
                     </Route>
                 </Routes>
             </div>

@@ -40,7 +40,7 @@ export default function HomePage() {
     }, [session?.accessToken])
 
     return (
-        <div className="h-screen w-screen overflow-x-hidden">
+        <div className="h-screen w-full overflow-x-hidden">
             <PostCard posts={posts} userId={user?.id} accessToken={session?.accessToken}/>
         </div>
     );

@@ -18,7 +18,9 @@ public class UserScaffold
     [Column("password_hash")]
     public string PasswordHash { get; private set; } = string.Empty;
     [Column("profile_picture_url")]
-    public string ProfilePictureUrl {  get; private set; } = string.Empty;
+    public string ProfilePictureUrl { get; private set; } = string.Empty;
+    [Column("banner_image_url")]
+    public string BannerImageUrl { get; private set; } = string.Empty;
     [Column("role")]
     public UserRole Role { get; set; }
     [Column("created_at")]
@@ -35,6 +37,7 @@ public class UserScaffold
     }
 
     public void UpdateProfilePicture(string profilePictureURL) => ProfilePictureUrl = profilePictureURL;
+    public void UpdateBannerImage(string bannerImageUrl) => BannerImageUrl = bannerImageUrl;
     public void UpdateDisplayName(string displayName) => DisplayName = displayName;
     public void UpdateUserName(string username) => UserName = username;
 }
@@ -81,6 +84,11 @@ public static class UserFluentApi
             .Property(u => u.ProfilePictureUrl)
             .HasMaxLength(255)
             .HasColumnName("profile_picture_url");
+
+            entity
+            .Property(u => u.BannerImageUrl)
+            .HasMaxLength(255)
+            .HasColumnName("banner_image_url");
 
             entity
             .Property(u => u.Role)
