@@ -2,7 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
-using SocialNetwork.Server.Application.Users.DTOs;
+using SocialNetwork.Server.DTOs;
 using SocialNetwork.Server.Infrastructure.Common.Exceptions;
 
 namespace SocialNetwork.Server.Services;

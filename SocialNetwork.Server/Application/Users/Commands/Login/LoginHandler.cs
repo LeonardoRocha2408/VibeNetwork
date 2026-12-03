@@ -1,7 +1,7 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
-using SocialNetwork.Server.Application.Users.DTOs;
+using SocialNetwork.Server.DTOs;
 using SocialNetwork.Server.Infrastructure.Common.Exceptions;
 using SocialNetwork.Server.Infrastructure.Persistence;
 using SocialNetwork.Server.Infrastructure.Services;

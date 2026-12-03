@@ -2,6 +2,7 @@ import { useAppState } from "../useAppStore"
 
 export default function ProfileScreen() {
     const {user} = useAppState();
+    
     return (
         <div className="h-screen w-screen overflow-x-hidden">
             <div className="flex flex-col items-center">

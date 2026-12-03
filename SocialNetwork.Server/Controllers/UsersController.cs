@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SocialNetwork.Server.Application.Users.Commands.CreateUser;
 using SocialNetwork.Server.Application.Users.Commands.Login;
-using SocialNetwork.Server.Application.Users.DTOs;
+using SocialNetwork.Server.Application.Users.Queries.GetUser;
+using SocialNetwork.Server.DTOs;
 using SocialNetwork.Server.Services;
 
 namespace SocialNetwork.Server.Controllers
@@ -45,6 +46,21 @@ namespace SocialNetwork.Server.Controllers
         {
             var token = TokenGeneratorService.TokenGenerator(user);
             return Ok(token);
+        }
+        
+        // ===============
+        // Get endpoints
+        // ===============
+        [HttpGet("get-user/{userId:guid}")]
+        [Authorize]
+        [ValidateToken("access")]
+        public async Task<IActionResult> GetUser(
+            [FromRoute] Guid userId,
+            CancellationToken ct = default)
+        {
+            var query = new GetUserQuery(userId);
+            var profile = await sender.Send(query, ct);
+            return Ok(profile);
         }
     }
 }

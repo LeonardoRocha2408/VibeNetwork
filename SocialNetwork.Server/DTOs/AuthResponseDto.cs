@@ -1,11 +1,11 @@
-namespace SocialNetwork.Server.Application.Users.DTOs
+namespace SocialNetwork.Server.DTOs
 {
-    public class AuthResponseDto
+    public sealed class AuthResponseDto
     {
         public UserDto User {get; set;} = new();
         public SessionDto Session {get; set;} = new();
     }
-    public class UserDto
+    public sealed class UserDto
     {
         public Guid Id {get; set;}
         public string Email {get; set;} = string.Empty;
@@ -14,7 +14,7 @@ namespace SocialNetwork.Server.Application.Users.DTOs
         public string ProfilePictureUrl {get; set;} = string.Empty;
         public UserRole Role {get; set;}
     }
-    public class SessionDto
+    public sealed class SessionDto
     {
         public string AccessToken {get; set;} = string.Empty;
         public DateTime ExpireAt {get; init;}
