@@ -1,19 +1,9 @@
 import { useState } from "react";
 import { Heart, MessageCircle, Repeat2, Icon, Ellipsis } from "lucide-react";
-import { getTimeAgo } from "../../utils/get-time";
+import { getTimeAgo } from "../../shared/utils/get-time";
 import LikeButton from "./buttons"
 import { useNavigate } from "react-router-dom";
-
-export interface Post {
-    id: string,
-    userDisplayName: string,
-    createdAt: string,
-    profilePictureUrl: string,
-    alreadyLiked: boolean,
-    content: string,
-    likesCount: number,
-    commentsCount: number,
-}
+import { Post } from "../../pages/home/interfaces";
 
 interface PostProps {
     posts: Post[],

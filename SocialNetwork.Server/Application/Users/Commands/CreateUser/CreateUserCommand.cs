@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using SocialNetwork.Server.Application.Users.DTOs;
 
 namespace SocialNetwork.Server.Application.Users.Commands.CreateUser
 {

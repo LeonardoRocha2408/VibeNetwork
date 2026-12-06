@@ -25,19 +25,19 @@ public static class RefreshTokenFluentApi
             entity.HasKey(rt => rt.Id).HasName("id");
 
             entity.Property(rt => rt.UserId)
-            .HasColumnName("user_id")
-            .IsRequired();
+                .HasColumnName("user_id")
+                .IsRequired();
             
             entity
-            .HasOne(rt => rt.User)
-            .WithMany()
-            .HasForeignKey(rt => rt.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
+                .HasOne(rt => rt.User)
+                .WithMany()
+                .HasForeignKey(rt => rt.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(rt => rt.TokenHash);
 
             entity.Property(rt => rt.RevokedAt)
-            .HasColumnName("revoked_at");
+                .HasColumnName("revoked_at");
         });
 
         return modelBuilder;

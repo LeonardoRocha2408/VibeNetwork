@@ -1,33 +1,21 @@
 import { useEffect, useState } from "react";
 import { useAppState } from "../useAppStore";
 import PostCard from "../../components/post/posts";
+import { getPosts } from "./api";
+import { Post } from "./interfaces";
 
 export default function HomePage() {
     const { user, session } = useAppState();
     const accessToken = session?.accessToken;
-    const [posts, setPosts] = useState([]);
+    const [posts, setPosts] = useState<Post[]>([]);
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
 
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const response = await fetch(`${import.meta.env.VITE_API_URL}/api/feed/get-feed`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `Bearer ${session?.accessToken}`
-                    },
-                    body: JSON.stringify({
-                        UserId: user?.id,
-                        Page: page + 1
-                    })
-                });
-                if (!response.ok) {
-                    throw new Error("Failed to fetch posts");
-                }
-                const data = await response.json();
-                setPosts(data);
+                const response = await getPosts({userId: user?.id, page: 0, accessToken: accessToken});
+                setPosts(response)
             }
             catch (error) {
                 console.error(error);

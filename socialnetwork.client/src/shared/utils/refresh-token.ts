@@ -1,4 +1,4 @@
-import { type User, type Session, sessionSchema } from "../pages/useAppStore"
+import { type User, type Session, sessionSchema } from "../../pages/useAppStore"
 
 interface RefreshTokenProps {
     user: User | null,

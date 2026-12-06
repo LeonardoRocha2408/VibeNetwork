@@ -1,0 +1,23 @@
+export interface LikePost {
+    postId: string,
+    userId: string | undefined,
+    isLiked: boolean,
+    accessToken: string | null | undefined
+}
+
+export interface GetPostsProps {
+    userId: string | undefined,
+    page: number,
+    accessToken: string | null | undefined
+}
+
+export interface Post {
+    id: string,
+    userDisplayName: string,
+    createdAt: string,
+    profilePictureUrl: string,
+    alreadyLiked: boolean,
+    content: string,
+    likesCount: number,
+    commentsCount: number,
+}

@@ -1,5 +1,5 @@
 namespace SocialNetwork.Server.DTOs;
-public class PostDto
+public sealed class PostDto
 {
     public Guid Id { get; set; }
     public string UserDisplayName { get; set; } = string.Empty;
