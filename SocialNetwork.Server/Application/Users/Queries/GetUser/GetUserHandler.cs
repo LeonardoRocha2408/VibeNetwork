@@ -17,20 +17,30 @@ public class GetUserHandler(
         var counts = await session.ExecuteReadAsync(async tx =>
         {
             var result = await tx.RunAsync("""
-                              MATCH (u:User {id: $userId})
-                              OPTIONAL MATCH (u)-[:FOLLOWS]->(followed:User)
-                              WITH u, count(followed) AS followedCount
-                              OPTIONAL MATCH (follower:User)-[:FOLLOWS]->(u)
-                              RETURN followedCount, count(follower) AS followerCount
-                              """, new { userId = request.UserId.ToString() });
+                              MATCH (o:User {id: $ownerId})
+                              OPTIONAL MATCH (o)-[:FOLLOWS]->(followed:User)
+                              WITH o, count(followed) AS followedCount
+                              OPTIONAL MATCH (follower:User)-[:FOLLOWS]->(o)
+                              RETURN 
+                                followedCount, 
+                                count(follower) AS followerCount,
+                                EXISTS {
+                                    MATCH (u:User {id: $userId})-[:FOLLOWS]->(o)
+                                } AS isFollowing
+                              """, new
+                                    {
+                                        ownerId = request.OwnerProfile.ToString(),
+                                        userId = request.UserId.ToString()
+                                    });
             var record = await result.SingleOrDefaultAsync(ct);
             
             if (record is null) 
-                return (FollowedCount: 0, FollowerCount: 0);
+                return (FollowedCount: 0, FollowerCount: 0, IsFollowing: false);
             
             return (
                 FollowedCount: record["followedCount"].As<int>(),
-                FollowerCount: record["followerCount"].As<int>()
+                FollowerCount: record["followerCount"].As<int>(),
+                IsFollowing: record["isFollowing"].As<bool>()
             );
         });
 
@@ -39,10 +49,15 @@ public class GetUserHandler(
             .Where(u => u.Id == request.UserId)
             .Select(u => new ProfileDto
             {
+                DisplayName = u.DisplayName,
+                Username = u.UserName,
                 BannerUrl = u.BannerImageUrl,
+                ProfileUrl = u.ProfilePictureUrl,
                 FollowedCount = counts.FollowedCount,
                 FollowersCount = counts.FollowerCount,
                 Description = u.Description,
+                IsFollowing = counts.IsFollowing,
+                IsTheCurrentUser = request.UserId == u.Id
             })
             .FirstOrDefaultAsync(ct);
         

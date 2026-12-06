@@ -1,6 +1,8 @@
-﻿using MediatR;
+﻿using System.Security.Claims;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.JsonWebTokens;
 using SocialNetwork.Server.Application.Users.Commands.CreateUser;
 using SocialNetwork.Server.Application.Users.Commands.Login;
 using SocialNetwork.Server.Application.Users.Queries.GetUser;
@@ -55,10 +57,13 @@ namespace SocialNetwork.Server.Controllers
         [Authorize]
         [ValidateToken("access")]
         public async Task<IActionResult> GetUser(
-            [FromRoute] Guid userId,
+            [FromRoute] Guid ownerId,
             CancellationToken ct = default)
         {
-            var query = new GetUserQuery(userId);
+            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!Guid.TryParse(userId, out var id)) 
+                return BadRequest(userId);
+            var query = new GetUserQuery(id, ownerId);
             var profile = await sender.Send(query, ct);
             return Ok(profile);
         }

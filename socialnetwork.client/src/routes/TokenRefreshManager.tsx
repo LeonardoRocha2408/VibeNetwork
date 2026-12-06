@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { refreshToken } from "../utils/refresh-token";
+import { refreshToken } from "../shared/utils/refresh-token";
 import { useAppState } from "../pages/useAppStore";
 
 export default function TokenRefreshManager() {

@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SocialNetwork.Server.Application.Relationships.Command.FollowUser;
 
+namespace SocialNetwork.Server.Controllers;
+
 [Authorize]
 [Route("api/relationships")]
 [ApiController]
