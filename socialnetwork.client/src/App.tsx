@@ -26,17 +26,16 @@ export default function App() {
                     </Route>
                     
                     <Route element={<RoleGuard allowedRoles={["User", "Admin"]} />}>
-                        <Route element={<ProtectedLayout />} >
+                        <Route element={<ProtectedLayout />}>
                             <Route
                                 path="/"
                                 element={<HomePage />}
                             />
+                            <Route
+                                path="user/:userId"
+                                element={<ProfileScreen />}
+                            />
                         </Route>
-                        
-                        <Route
-                            path="user/:userId" 
-                            element={<ProfileScreen />}
-                        />
                     </Route>
                 </Routes>
             </div>
