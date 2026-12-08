@@ -29,7 +29,7 @@ public class GetUserHandler(
                                 } AS isFollowing
                               """, new
                                     {
-                                        ownerId = request.OwnerProfile.ToString(),
+                                        ownerId = request.UserTargetId.ToString(),
                                         userId = request.UserId.ToString()
                                     });
             var record = await result.SingleOrDefaultAsync(ct);
@@ -46,7 +46,7 @@ public class GetUserHandler(
 
         var user = await db.Users
             .AsNoTracking()
-            .Where(u => u.Id == request.UserId)
+            .Where(u => u.Id == request.UserTargetId)
             .Select(u => new ProfileDto
             {
                 DisplayName = u.DisplayName,

@@ -12,7 +12,7 @@ export default function App() {
     const { theme } = useAppState();
     return (
         <BrowserRouter>
-            <div className={`min-h-dvh ${theme === "dark" ? "theme-dark app-background" : "theme-light app-background"}`}>
+            <div className={`min-h-dvh ${theme === "dark" ? "theme-dark app-background" : "theme-light app-background"} overflow-x-hidden`}>
                 <Routes>
                     <Route element={<GuestGuard />} >
                         <Route

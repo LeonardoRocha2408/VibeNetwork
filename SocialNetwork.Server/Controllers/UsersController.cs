@@ -53,17 +53,17 @@ namespace SocialNetwork.Server.Controllers
         // ===============
         // Get endpoints
         // ===============
-        [HttpGet("get-user/{userId:guid}")]
+        [HttpGet("get-user/{userTargetId:guid}")]
         [Authorize]
         [ValidateToken("access")]
         public async Task<IActionResult> GetUser(
-            [FromRoute] Guid ownerId,
+            [FromRoute] Guid userTargetId,
             CancellationToken ct = default)
         {
             var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!Guid.TryParse(userId, out var id)) 
                 return BadRequest(userId);
-            var query = new GetUserQuery(id, ownerId);
+            var query = new GetUserQuery(id, userTargetId);
             var profile = await sender.Send(query, ct);
             return Ok(profile);
         }

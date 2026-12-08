@@ -13,6 +13,7 @@ export interface GetPostsProps {
 
 export interface Post {
     id: string,
+    authorId: string,
     userDisplayName: string,
     createdAt: string,
     profilePictureUrl: string,

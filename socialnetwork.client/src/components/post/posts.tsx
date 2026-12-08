@@ -30,7 +30,7 @@ export default function PostCard({posts, userId, accessToken}: PostProps) {
                     <div className="flex items-center gap-1.5 text-[15px]">
                         <img src={`${post.profilePictureUrl || "https://i.pravatar.cc/150?img=12"}`} 
                              className="rounded-[50%] w-[12%] md:w-[6%]"
-                             onClick={() => navigate(`/user/${userId}`)}
+                             onClick={() => navigate(`/user/${post.authorId}`)}
                         />
                         <div className="flex flex-col">
                             <b>

@@ -5,5 +5,5 @@ namespace SocialNetwork.Server.Application.Users.Queries.GetUser;
 
 public sealed record GetUserQuery(
     Guid UserId,
-    Guid OwnerProfile
+    Guid UserTargetId
 ) : IRequest<ProfileDto>;
