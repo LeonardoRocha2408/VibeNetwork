@@ -66,6 +66,7 @@ public class GetFeedQueryHandler(
             .Select(p => new PostDto
             {
                 Id = p.Id,
+                AuthorId = p.AuthorId,
                 UserDisplayName = p.Author.DisplayName,
                 Content = p.Content,
                 CommentsCount = p.CommentsCount,
@@ -120,6 +121,7 @@ public class GetFeedQueryHandler(
                 .Select(p => new PostDto
                 {
                     Id = p.Id,
+                    AuthorId = p.AuthorId,
                     UserDisplayName = p.Author.DisplayName,
                     CreatedAt = p.CreatedAt,
                     Content = p.Content,

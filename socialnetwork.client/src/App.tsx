@@ -12,7 +12,7 @@ export default function App() {
     const { theme } = useAppState();
     return (
         <BrowserRouter>
-            <div className={`min-h-dvh ${theme === "dark" ? "theme-dark app-background" : "theme-light app-background"}`}>
+            <div className={`min-h-dvh ${theme === "dark" ? "theme-dark app-background" : "theme-light app-background"} overflow-x-hidden`}>
                 <Routes>
                     <Route element={<GuestGuard />} >
                         <Route
@@ -26,17 +26,16 @@ export default function App() {
                     </Route>
                     
                     <Route element={<RoleGuard allowedRoles={["User", "Admin"]} />}>
-                        <Route element={<ProtectedLayout />} >
+                        <Route element={<ProtectedLayout />}>
                             <Route
                                 path="/"
                                 element={<HomePage />}
                             />
+                            <Route
+                                path="user/:userId"
+                                element={<ProfileScreen />}
+                            />
                         </Route>
-                        
-                        <Route
-                            path="user/:userId" 
-                            element={<ProfileScreen />}
-                        />
                     </Route>
                 </Routes>
             </div>
