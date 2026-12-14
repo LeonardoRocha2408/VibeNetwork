@@ -1,9 +1,17 @@
-export default function Follow() {
+interface FollowProps {
+    isFollowing: boolean | undefined
+    follow: () => void
+}
+
+export default function Follow({isFollowing, follow}: FollowProps) {
+    const width = window.innerWidth;
     return (
-        <div className="absolute right-2 md:right-5 mt-10 md:mt-0 bg-white rounded-2xl px-3 md:px-7 select-none">
-            <p className="text-black!">
+        <div className={`flex items-center ml-4 mt-2 rounded-2xl px-5
+            ${isFollowing ? "bg-black" : "bg-white"}`}
+            onClick={() => follow()}>
+            <p className={`${isFollowing ? "text-white!" : "text-black!"}`}>
                 <b>
-                    Follow
+                    {isFollowing ? "Following" : "Follow"}
                 </b>
             </p>
         </div>

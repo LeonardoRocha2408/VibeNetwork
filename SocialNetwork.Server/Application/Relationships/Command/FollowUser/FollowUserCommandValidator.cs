@@ -2,7 +2,7 @@
 
 namespace SocialNetwork.Server.Application.Relationships.Command.FollowUser;
 
-public class FollowUserCommandValidator : AbstractValidator<FollowUserCommand>
+public sealed class FollowUserCommandValidator : AbstractValidator<FollowUserCommand>
 {
     public FollowUserCommandValidator()
     {

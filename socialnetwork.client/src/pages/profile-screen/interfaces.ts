@@ -1,3 +1,5 @@
+import { Dispatch, SetStateAction } from "react";
+
 export interface UserProfile {
     displayName: string;
     username: string;
@@ -11,8 +13,10 @@ export interface UserProfile {
 }
 
 export interface FollowUser {
-    followedId: string, 
-    userId: string, 
-    token: string, 
-    isFollowing: boolean
+    followedId: string | undefined, 
+    userId: string | undefined, 
+    token: string | null | undefined, 
+    isFollowing: boolean,
+    setIsFollowing: Dispatch<SetStateAction<boolean>>,
+    setUserProfile: Dispatch<SetStateAction<UserProfile | undefined>>
 }

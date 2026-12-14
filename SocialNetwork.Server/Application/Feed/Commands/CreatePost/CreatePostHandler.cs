@@ -9,7 +9,7 @@ using SocialNetwork.Server.Infrastructure.Persistence;
 
 namespace SocialNetwork.Server.Application.Feed.Commands;
 
-public class CreatePostHandler(
+public sealed class CreatePostHandler(
     AppDbContext db,
     IDriver neoDatabase,
     IAmazonSQS sqs

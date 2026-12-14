@@ -2,10 +2,10 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.JsonWebTokens;
 using SocialNetwork.Server.Application.Users.Commands.CreateUser;
 using SocialNetwork.Server.Application.Users.Commands.Login;
 using SocialNetwork.Server.Application.Users.Queries.GetUser;
+using SocialNetwork.Server.Application.Users.Queries.GetUserPostsQuery;
 using SocialNetwork.Server.DTOs;
 using SocialNetwork.Server.Services;
 
@@ -63,9 +63,28 @@ namespace SocialNetwork.Server.Controllers
             var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!Guid.TryParse(userId, out var id)) 
                 return BadRequest(userId);
+            
             var query = new GetUserQuery(id, userTargetId);
             var profile = await sender.Send(query, ct);
             return Ok(profile);
+        }
+
+        [HttpGet("get-user-posts/{userTargetId:guid}/{page:int}")]
+        [Authorize]
+        [ValidateToken("access")]
+        public async Task<IActionResult> GetUserPosts(
+            Guid userTargetId, 
+            int page,  
+            CancellationToken ct = default)
+        {
+            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!Guid.TryParse(userId, out var id))
+                return BadRequest(userId);
+            
+            int pageSize = 20;
+            var getPostsQuery = new GetUserPostsQuery(id, userTargetId, page, pageSize);
+            var userPosts = await sender.Send(getPostsQuery, ct);
+            return Ok(userPosts);
         }
     }
 }

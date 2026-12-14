@@ -2,7 +2,7 @@ using FluentValidation;
 
 namespace SocialNetwork.Server.Application.Users.Commands.Login
 {
-    public class LoginCommandValidator : AbstractValidator<LoginCommand>
+    public sealed class LoginCommandValidator : AbstractValidator<LoginCommand>
     {
         public LoginCommandValidator()
         {

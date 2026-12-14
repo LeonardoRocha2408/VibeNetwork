@@ -1,4 +1,3 @@
-
 using System.Text.Json;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -8,9 +7,9 @@ using SocialNetwork.Server.Infrastructure.Persistence;
 using SocialNetwork.Server.Services;
 using StackExchange.Redis;
 
-namespace SocialNetwork.Server.Application.Feed.Queries;
+namespace SocialNetwork.Server.Application.Feed.Queries.GetFeed;
 
-public class GetFeedQueryHandler(
+public sealed class GetFeedQueryHandler(
     AppDbContext db,
     IDriver neoDatabase,
     RedisServices redis) : IRequestHandler<GetFeedQuery, IReadOnlyList<PostDto>>
