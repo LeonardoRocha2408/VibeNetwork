@@ -4,7 +4,7 @@ using Neo4j.Driver;
 using SocialNetwork.Server.Infrastructure.Persistence;
 namespace SocialNetwork.Server.Application.Feed.Commands.LikePost;
 
-public class LikePostHandler(IDriver neo, AppDbContext db) : IRequestHandler<LikePostCommand, bool>
+public sealed class LikePostHandler(IDriver neo, AppDbContext db) : IRequestHandler<LikePostCommand, bool>
 {
     
     public async Task<bool> Handle(LikePostCommand request, CancellationToken ct)

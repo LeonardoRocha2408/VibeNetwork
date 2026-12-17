@@ -2,7 +2,7 @@
 
 namespace SocialNetwork.Server.Application.Users.Commands.CreateUser
 {
-    public class CreteUserCommandValidator : AbstractValidator<CreateUserCommand>
+    public sealed class CreteUserCommandValidator : AbstractValidator<CreateUserCommand>
     {
         public CreteUserCommandValidator() 
         {

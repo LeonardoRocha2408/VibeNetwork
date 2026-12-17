@@ -2,7 +2,7 @@
 
 namespace SocialNetwork.Server.Application.Feed.Commands.LikePost;
 
-public class LikePostCommandValidator : AbstractValidator<LikePostCommand>
+public sealed class LikePostCommandValidator : AbstractValidator<LikePostCommand>
 {
     public LikePostCommandValidator()
     {

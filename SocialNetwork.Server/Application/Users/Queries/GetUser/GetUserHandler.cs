@@ -7,7 +7,7 @@ using SocialNetwork.Server.Infrastructure.Persistence;
 
 namespace SocialNetwork.Server.Application.Users.Queries.GetUser;
 
-public class GetUserHandler(
+public sealed class GetUserHandler(
     IDriver neoDatabase, 
     AppDbContext db) : IRequestHandler<GetUserQuery, ProfileDto>
 {

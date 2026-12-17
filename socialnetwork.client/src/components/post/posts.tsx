@@ -20,7 +20,7 @@ export default function PostCard({posts, userId, accessToken}: PostProps) {
     const [reposted, setReposted] = useState(false)
 
     return (
-        <div className="flex flex-col items-center justify-center select-none">
+        <div className="flex flex-col items-center justify-center select-none mt-3">
             {posts.map((post) => {
                 const isLiked = like[post.id] ?? post.alreadyLiked;
                 return (

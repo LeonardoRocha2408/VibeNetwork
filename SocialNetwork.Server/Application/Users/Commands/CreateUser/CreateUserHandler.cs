@@ -7,7 +7,7 @@ using SocialNetwork.Server.Infrastructure.Services;
 using SocialNetwork.Server.Scaffolds;
 
 namespace SocialNetwork.Server.Application.Users.Commands.CreateUser;
-public class CreateUserHandler(
+public sealed class CreateUserHandler(
     AppDbContext appDbContext, 
     PasswordHashService passwordHashService,
     IDriver neo4j) : IRequestHandler<CreateUserCommand, Guid>

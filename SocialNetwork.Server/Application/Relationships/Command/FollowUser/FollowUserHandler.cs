@@ -5,7 +5,7 @@ using SocialNetwork.Server.Infrastructure.Persistence;
 
 namespace SocialNetwork.Server.Application.Relationships.Command.FollowUser;
 
-public class FollowUserHandler(IDriver neoDatabase) : IRequestHandler<FollowUserCommand, bool>
+public sealed class FollowUserHandler(IDriver neoDatabase) : IRequestHandler<FollowUserCommand, bool>
 {
     public async Task<bool> Handle(FollowUserCommand request, CancellationToken ct)
     {

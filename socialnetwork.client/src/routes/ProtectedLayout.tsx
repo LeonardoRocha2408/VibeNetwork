@@ -9,7 +9,7 @@ export default function ProtectedLayout() {
         <>
             {showHeader && <div> <Header /> </div>}
 
-            <main>
+            <main className="overflow-y-auto pb-20">
                 <Outlet />
             </main>
             
