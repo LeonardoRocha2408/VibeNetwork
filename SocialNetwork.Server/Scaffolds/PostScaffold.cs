@@ -1,11 +1,14 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
-using SocialNetwork.Server.Scaffolds;
+using SocialNetwork.Server.Constants;
 
-public class PostScaffold
+namespace SocialNetwork.Server.Scaffolds;
+
+public sealed class PostScaffold
 {
     private const byte ContentMinLength = 1;
+    private const byte ContentMaxLength = 255;
     
     [Column("id")]
     public Guid Id { get; init; } = Guid.CreateVersion7();
@@ -16,7 +19,11 @@ public class PostScaffold
 
     [Column("content")]
     [MinLength(ContentMinLength)]
+    [MaxLength(ContentMaxLength)]
     public string Content { get; set; } = string.Empty;
+    
+    [Column("post_type")]
+    public PostType PostType { get; set; }
     
     [Column("likes_count")]
     public int LikesCount { get; set; }
@@ -25,7 +32,7 @@ public class PostScaffold
     public int CommentsCount { get; set; }
     
     [Column("media")]
-    public string MediaUrl { get; set; } = string.Empty;
+    public string? MediaUrl { get; set; } = string.Empty;
     
     [Column("visibility")]
     public PostVisibility Visibility { get; set; }
@@ -34,18 +41,12 @@ public class PostScaffold
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     
     [Column("updated_at")]
-    public DateTimeOffset UpdatedAt { get; set; }
+    public DateTimeOffset? UpdatedAt { get; set; }
     
     [Column("deleted_at")]
-    public DateTimeOffset DeletedAt { get; set; }
+    public DateTimeOffset? DeletedAt { get; set; }
 
     public PostScaffold() {}
-    public PostScaffold(Guid authorId, string content, PostVisibility visibility)
-    {
-        AuthorId = authorId;
-        Content = content;
-        Visibility = visibility;
-    }
 }
 
 public static class PostFluentApi

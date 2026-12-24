@@ -1,11 +1,10 @@
+using System.Text.Json.Serialization;
 using MediatR;
 using SocialNetwork.Server.DTOs;
 
 public sealed record CreatePostCommand(
     Guid UserId,
-    string UserDisplayName,
-    string Content,
-    IFormFile? Media,
-    int FollowersCount,
-    PostVisibility Visibility
+    [property: JsonPropertyName("content")] string Content,
+    [property: JsonPropertyName("media")] IFormFile? Media,
+    [property: JsonPropertyName("visibility")] PostVisibility Visibility
 ) : IRequest<PostDto>;

@@ -1,5 +1,5 @@
 import { apiRequest } from "../../shared/utils/api-request";
-import { GetPostsProps, LikePost, Post } from "./interfaces";
+import { GetPostsProps, LikePost, Post, WritePostProps } from "./interfaces";
 
 export async function likePost({postId, userId, isLiked, accessToken}: LikePost) {
     try {
@@ -37,4 +37,28 @@ export async function getPosts({userId, page, accessToken}: GetPostsProps) : Pro
     }})
     
     return response;
+}
+
+export async function writePost({writePostRequest, accessToken}: WritePostProps) : Promise<Post> {
+    const formData = new FormData();
+
+    formData.append("Content", writePostRequest.content);
+    formData.append("Visibility", String(writePostRequest.visibility));
+    formData.append("FollowersCount", "0");
+
+    if (writePostRequest.media?.length) {
+        formData.append("Media", writePostRequest.media[0]);
+    }
+
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/feed/create-post`, {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${accessToken}`
+        },
+        body: formData
+    })
+    if (!response.ok)
+        throw new Error(`Error HTTP: ${response.status}`);
+
+    return await response.json();
 }

@@ -1,5 +1,5 @@
 public enum PostVisibility
 {
-    Private,
-    Public
+    Public = 0,
+    Private = 1
 }

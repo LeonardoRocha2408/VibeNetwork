@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
-import Header from "../components/header";
-import Navbar from "../components/navbar";
+import Header from "../shared/components/header";
+import Navbar from "../shared/components/navbar";
 
 export default function ProtectedLayout() {
     const { pathname } = useLocation();

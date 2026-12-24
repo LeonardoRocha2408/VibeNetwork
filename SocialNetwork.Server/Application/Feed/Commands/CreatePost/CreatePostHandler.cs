@@ -2,12 +2,15 @@ using System.Text.Json;
 using Amazon.SQS;
 using Amazon.SQS.Model;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Neo4j.Driver;
+using SocialNetwork.Server.Constants;
 using SocialNetwork.Server.DTOs;
 using SocialNetwork.Server.Infrastructure.Common.Exceptions;
 using SocialNetwork.Server.Infrastructure.Persistence;
+using SocialNetwork.Server.Scaffolds;
 
-namespace SocialNetwork.Server.Application.Feed.Commands;
+namespace SocialNetwork.Server.Application.Feed.Commands.CreatePost;
 
 public sealed class CreatePostHandler(
     AppDbContext db,
@@ -20,7 +23,18 @@ public sealed class CreatePostHandler(
     
     public async Task<PostDto> Handle(CreatePostCommand request, CancellationToken ct)
     {
-        var newPost = new PostScaffold(request.UserId, request.Content, request.Visibility);
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == request.UserId);
+        if (user is null) throw new NotFoundException(Errors.UserNotFound, "User not found");
+
+
+        var newPost = new PostScaffold
+        {
+            AuthorId = request.UserId,
+            Content = request.Content,
+            Visibility = request.Visibility,
+            PostType = PostType.Post,
+            CreatedAt = DateTimeOffset.UtcNow,
+        };
         await db.Posts.AddAsync(newPost, ct);
         await db.SaveChangesAsync(ct);
 
@@ -44,12 +58,7 @@ public sealed class CreatePostHandler(
         
         var json = JsonSerializer.Serialize(new
         {
-            owner_id = request.UserId,
-            user_name = request.UserDisplayName,
-            followed_count = request.FollowersCount,
-            content = request.Content,
-            comments_count = newPost.CommentsCount,
-            likes_count = newPost.LikesCount,
+            post_id = newPost.Id
         });
         
         await sqs.SendMessageAsync(new SendMessageRequest
@@ -57,11 +66,14 @@ public sealed class CreatePostHandler(
             QueueUrl = _queueUrl,
             MessageBody = json
         }, ct);
-        
+
+
         return new PostDto
         {
             Id = newPost.Id,
-            UserDisplayName = request.UserDisplayName,
+            AuthorId = user.Id,
+            CreatedAt = DateTimeOffset.UtcNow,
+            UserDisplayName = user.DisplayName,
             Content = newPost.Content,
             CommentsCount = 0,
             LikesCount = 0,
