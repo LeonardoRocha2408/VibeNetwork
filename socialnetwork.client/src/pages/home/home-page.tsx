@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useAppState } from "../useAppStore";
-import PostCard from "../../components/post/posts";
+import PostCard from "../../shared/components/post/posts";
 import { getPosts } from "./api";
 import { Post } from "./interfaces";
+import CreatePost from "../../shared/components/create-post-button";
+import WritePostScreen from "../../shared/components/write-post-screen";
 
 export default function HomePage() {
     const { user, session } = useAppState();
@@ -10,6 +12,7 @@ export default function HomePage() {
     const [posts, setPosts] = useState<Post[]>([]);
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
+    const [postScreenIsOpen, setOpenWritePostScreen] = useState(false);
 
     useEffect(() => {
         const fetchPosts = async () => {
@@ -30,6 +33,8 @@ export default function HomePage() {
     return (
         <div className="h-screen w-full overflow-x-hidden">
             <PostCard posts={posts} userId={user?.id} accessToken={session?.accessToken}/>
+            <CreatePost setOpenWritePostScreen={setOpenWritePostScreen} />
+            <WritePostScreen onClose={setOpenWritePostScreen} isOpen={postScreenIsOpen} user={user} accessToken={session?.accessToken}/>
         </div>
     );
 }

@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
-import {Post} from "./posts";
+import type {Post} from "../../../pages/home/interfaces";
 import { Heart, MessageCircle, Repeat2, Icon, Ellipsis } from "lucide-react";
-import { likePost } from "../../pages/home/api";
+import { likePost } from "../../../pages/home/api";
 
 interface LikeProps {
     isLiked: boolean;
@@ -22,7 +22,7 @@ export default function LikeButton({
     <div className="flex items-center gap-1">  
         <Heart 
             size={20} 
-            color={isLiked ? "red" : "white"} 
+            color={isLiked ? "red" : "var(--main-text-color)"} 
             fill={isLiked ? "red" : "none"}
             onClick={() => {
             const newLikedState = !isLiked

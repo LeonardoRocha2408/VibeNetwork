@@ -4,6 +4,18 @@ body, html {
   background-color: var(--background-color);
 }
 
+html,
+body,
+* {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+}
+
 @utility border-gradient {
     border: 2px solid transparent;
     background:
@@ -30,21 +42,29 @@ input:autofill {
     --background-color: #04020c;
     --bottom-bar: #0A0915;
     --card-background: #0F0C21;
-    --sidebar-background: #140F35;
     --stories-border: linear-gradient(135deg, #493291, #5E40Ef, #1635B1);
     --main-text-color: #F2EEFF;
     --secondary-text-color: #75747a;
     --logo-and-button-color: linear-gradient(135deg, #6332FD, #5E40EF, #1635B1);
+    --textarea-background: #0A0817;
+    --textarea-border: #1D173D;
 }
 
 .theme-light {
     --background-color: #FFFFFF;
     --bottom-bar: #F4F9FF;
-    --card-background: #F5F1FF;
+    --card-background: #CDCDCD;
     --stories-border: linear-gradient(135deg, #493291, #5E40Ef, #1635B1);
     --main-text-color: #29204F;
     --secondary-text-color: #70698D;
     --logo-and-button-color: linear-gradient(135deg, #6332FD, #5E40EF, #1635B1);
+    --textarea-background: #FFCAFF;
+    --textarea-border: #FFB4FF;
+}
+
+.textarea-color {
+    background-color: var(--textarea-background);
+    border: 1px solid var(--textarea-border);
 }
 
 .app-background {
@@ -67,4 +87,26 @@ input:autofill {
     background:
     linear-gradient(var(--card-background), var(--card-background)) padding-box,
     var(--stories-border) border-box;
+}
+
+
+
+@property --gradient-angle {
+    syntax: "<angle>";
+    initial-value: 135deg;
+    inherits: false;
+}
+
+.create-post-button {
+    background: linear-gradient(
+        var(--gradient-angle),
+        #8f2ae7,
+        #2a5de9
+    );
+
+    transition: --gradient-angle 500ms ease;
+}
+
+.create-post-button:hover {
+    --gradient-angle: 315deg;
 }

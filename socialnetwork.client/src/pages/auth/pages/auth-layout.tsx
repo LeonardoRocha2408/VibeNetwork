@@ -2,7 +2,7 @@ import { LucideIcon,  Eye, EyeOff } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { z } from "zod";
 import Logo from "../../../../images/logo.png"
-import CornerGlow from "../../../components/CornerGlow";
+import CornerGlow from "../../../shared/components/CornerGlow";
 
 interface Field {
   type: string;
@@ -58,11 +58,11 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen w-screen bg-black overflow-hidden">
+    <div className="flex flex-col items-center justify-center h-screen w-screen bg-[var(--background-color)] overflow-hidden">
       <CornerGlow />
       <img src={Logo} className="size-25"/>
-      <h1 className="text-2xl text-white font-bold mt-2 mb-1">{title}</h1>
-      <p className="text-gray-500 text-[13px]">Type your data accounts to continue</p>
+      <h1 className="text-2xl text-[var(--main-text-color)] font-bold mt-2 mb-1">{title}</h1>
+      <p className="text-[var(--secondary-text-color)] text-[13px]">Type your data accounts to continue</p>
 
       <form onSubmit={handleSubmit} className="flex items-center w-[85%] max-w-80 flex-col sm:max-w-96">
         {fields.map((input) => {
@@ -75,7 +75,7 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
                 </label>
 
                 <input
-                    className="border-none focus:outline-none text-[13px] text-white p-1 w-full"
+                    className="border-none focus:outline-none text-[13px] text-[var(--main-text-color)] p-1 w-full"
                     id={input.id}
                     type={input.type === "password" && passwordVisible[input.id] ? "text" : input.type}
                     value={form[input.id]}
@@ -90,7 +90,7 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
                 onClick={() => setPasswordVisible((previous) => ({
                     ...previous, [input.id]: !previous[input.id]
                 }))}>
-                    {passwordVisible[input.id] ? <Eye size={15} color="white"/> : <EyeOff size={15} color="white"/>}
+                    {passwordVisible[input.id] ? <Eye size={15} color="var(--main-text-color)"/> : <EyeOff size={15} color="var(--main-text-color)"/>}
                 </button>}
 
                 {error[input.id]?.map((msg) => (
@@ -113,7 +113,7 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
           {submitLabel}
         </button>
       </form>
-      <p className="text-gray-500 text-[13px]">{accountExists}</p>
+      <p className="text-[var(--secondary-text-color)] text-[13px]">{accountExists}</p>
     </div>
   );
 }

@@ -3,9 +3,9 @@ import { useAppState } from "../useAppStore"
 import {followUser, getProfileScreen, getUserPosts} from "./api";
 import {UserProfile} from "./interfaces";
 import {useParams} from "react-router-dom";
-import Follow from "../../components/profile-actions/profile-buttons";
+import Follow from "../../shared/components/profile-actions/profile-buttons";
 import { Post } from "../home/interfaces";
-import PostCard from "../../components/post/posts";
+import PostCard from "../../shared/components/post/posts";
 import { intersectObserver } from "../../shared/utils/intersection-observer";
 
 type ProfileTab = "posts" | "comments" | "reposts";
@@ -75,20 +75,20 @@ export default function ProfileScreen() {
 
                 <div className="flex flex-row items-center self-start gap-4 ml-7 md:ml-50 select-none">
                     <img src={`${userProfile?.profileImageUrl ?? "https://i.pravatar.cc/150?img=12"}`}
-                        className="w-25 h-25 md:w-45 md:h-45 rounded-full mb-5 -mt-30 shrink-0"/>
+                        className="w-25 h-25 md:w-45 md:h-45 rounded-full mb-5 -mt-30 shrink-0" alt="User picture"/>
                         
                     <div className="md:mt-0 wrap-break-word w-[50%]">
                         <div className="flex flex-row justify-between">
-                        <h2 className="text-white text-2xl font-bold">{userProfile?.displayName}</h2>
+                        <h2 className="text-(--main-text-color) text-2xl font-bold">{userProfile?.displayName}</h2>
                         {user?.id !== userId && <Follow isFollowing={isFollowing} follow={handleFollow}/>}
                         </div>
                         <p>@{userProfile?.username}</p>
                         
-                        <p className={`self-center ${userProfile?.description?.trim() ? "text-white" : "text-gray-400!"}`}>
+                        <p className={`self-center ${userProfile?.description?.trim() ? "text-(--main-text-color)" : "text-(--secondary-text-color)!"}`}>
                                 {userProfile?.description?.trim() || "No description "}
                         </p>
 
-                        <div className="flex flex-row gap-5 text-white mb-5">
+                        <div className="flex flex-row gap-5 text-(--main-text-color) mb-5">
                             <span className="whitespace-nowrap"><b>{userProfile?.followersCount}</b> Followers</span>
                             <span>|</span>
                             <span className="whitespace-nowrap"><b>{userProfile?.followedCount}</b> Follows</span>
@@ -101,9 +101,9 @@ export default function ProfileScreen() {
             </div>
 
 
-            <div className="flex flex-row w-full overflow-x-auto bg-gray-600/10 select-none">
+            <div className="flex flex-row w-full overflow-x-auto bg-[var(--card-background)]/10 select-none">
                 {actions.map((action) => (
-                    <span className={`flex-1 text-center text-white 
+                    <span className={`flex-1 text-center text-[var(--main-text-color)]
                         ${activeTab === action.id ? "border-b-2" : ""}`}
                         key={action.id}
                         onClick={() => setActiveTab(action.id)}>
@@ -115,12 +115,12 @@ export default function ProfileScreen() {
             
             {loadPosts && (
                 <div className="flex justify-center py-5">
-                    <div className="w-8 h-8 border-4 border-gray-500 border-t-white rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-4 border-[var(--secondary-text-color)] border-t-[var(--main-text-color)] rounded-full animate-spin" />
                 </div>
             )}
 
             {!hasMorePosts && post.length > 0 && (
-                <p className="text-center text-gray-400 py-5">
+                <p className="text-center text-[var(--secondary-text-color)] py-5">
                     No more posts
                 </p>
             )}

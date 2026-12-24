@@ -29,7 +29,7 @@ export default function RegisterPage() {
       title={
           <>
           Create{" "}
-          <span className="bg-linear-to-r from-[#7e22ce] to-[#1d4ed8] bg-clip-text text-transparent">
+          <span className="bg-(image:--logo-and-button-color) bg-clip-text text-transparent">
             account
           </span>
           </>

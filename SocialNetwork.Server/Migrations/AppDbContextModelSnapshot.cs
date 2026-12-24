@@ -22,60 +22,6 @@ namespace SocialNetwork.Server.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("PostScaffold", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("char(36)")
-                        .HasColumnName("id");
-
-                    b.Property<Guid>("AuthorId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("author_id");
-
-                    b.Property<int>("CommentsCount")
-                        .HasColumnType("int")
-                        .HasColumnName("coments_count");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("varchar(255)")
-                        .HasColumnName("content");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("created_at");
-
-                    b.Property<DateTimeOffset>("DeletedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("deleted_at");
-
-                    b.Property<int>("LikesCount")
-                        .HasColumnType("int")
-                        .HasColumnName("likes_count");
-
-                    b.Property<string>("MediaUrl")
-                        .IsRequired()
-                        .HasColumnType("longtext")
-                        .HasColumnName("media");
-
-                    b.Property<DateTimeOffset>("UpdatedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("updated_at");
-
-                    b.Property<int>("Visibility")
-                        .HasColumnType("int")
-                        .HasColumnName("visibility");
-
-                    b.HasKey("Id")
-                        .HasName("post_id");
-
-                    b.HasIndex("AuthorId");
-
-                    b.ToTable("Posts");
-                });
-
             modelBuilder.Entity("RefreshTokenScaffold", b =>
                 {
                     b.Property<Guid>("Id")
@@ -104,6 +50,64 @@ namespace SocialNetwork.Server.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("refresh_tokens");
+                });
+
+            modelBuilder.Entity("SocialNetwork.Server.Scaffolds.PostScaffold", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("author_id");
+
+                    b.Property<int>("CommentsCount")
+                        .HasColumnType("int")
+                        .HasColumnName("coments_count");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("content");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<int>("LikesCount")
+                        .HasColumnType("int")
+                        .HasColumnName("likes_count");
+
+                    b.Property<string>("MediaUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("media");
+
+                    b.Property<int>("PostType")
+                        .HasColumnType("int")
+                        .HasColumnName("post_type");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("Visibility")
+                        .HasColumnType("int")
+                        .HasColumnName("visibility");
+
+                    b.HasKey("Id")
+                        .HasName("post_id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.ToTable("Posts");
                 });
 
             modelBuilder.Entity("SocialNetwork.Server.Scaffolds.UserScaffold", b =>
@@ -179,17 +183,6 @@ namespace SocialNetwork.Server.Migrations
                     b.ToTable("users");
                 });
 
-            modelBuilder.Entity("PostScaffold", b =>
-                {
-                    b.HasOne("SocialNetwork.Server.Scaffolds.UserScaffold", "Author")
-                        .WithMany()
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Author");
-                });
-
             modelBuilder.Entity("RefreshTokenScaffold", b =>
                 {
                     b.HasOne("SocialNetwork.Server.Scaffolds.UserScaffold", "User")
@@ -199,6 +192,17 @@ namespace SocialNetwork.Server.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SocialNetwork.Server.Scaffolds.PostScaffold", b =>
+                {
+                    b.HasOne("SocialNetwork.Server.Scaffolds.UserScaffold", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
                 });
 #pragma warning restore 612, 618
         }

@@ -7,7 +7,7 @@ export const userSchema = z.object({
     email: z.email(),
     username: z.string().nullable(),
     displayName: z.string().nullable(),
-    profilePictureUrl: z.string(),
+    profilePictureUrl: z.string().nullable(),
     role: z.enum(["User", "Admin"])
 });
 

@@ -1,3 +1,5 @@
+using SocialNetwork.Server.Constants;
+
 namespace SocialNetwork.Server.DTOs;
 public sealed class PostDto
 {
@@ -6,6 +8,7 @@ public sealed class PostDto
     public string UserDisplayName { get; set; } = string.Empty;
     public DateTimeOffset CreatedAt { get; set; }
     public string Content { get; set; } = string.Empty;
+    public PostType PostType { get; set; }
     public bool AlreadyLiked { get; set; }
     public int CommentsCount { get; set; }
     public int LikesCount { get; set; }

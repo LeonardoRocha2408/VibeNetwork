@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Heart, MessageCircle, Repeat2, Icon, Ellipsis } from "lucide-react";
-import { getTimeAgo } from "../../shared/utils/get-time";
+import { getTimeAgo } from "../../utils/get-time";
 import LikeButton from "./buttons"
 import { useNavigate } from "react-router-dom";
-import { Post } from "../../pages/home/interfaces";
+import { Post } from "../../../pages/home/interfaces";
 
 interface PostProps {
     posts: Post[],
@@ -39,7 +39,7 @@ export default function PostCard({posts, userId, accessToken}: PostProps) {
                             <span className="text-[13px]">{getTimeAgo(post.createdAt)}</span>
                             
                         </div>
-                        <Ellipsis size={20} color="black" className="ml-auto self-start cursor-pointer" />
+                        <Ellipsis size={20} color="var(--main-text-color)" className="ml-auto self-start cursor-pointer" />
                     </div>
 
                     <p className="my-2">
@@ -63,12 +63,12 @@ export default function PostCard({posts, userId, accessToken}: PostProps) {
 
 
                         <div className="flex items-center gap-1">
-                            <MessageCircle size={20} color="white"/>
+                            <MessageCircle size={20} color="var(--main-text-color)"/>
                         </div>
 
                         <div className="flex items-center gap-1">
                             <span>0</span>
-                            <Repeat2 size={20} color="white"/>
+                            <Repeat2 size={20} color="var(--main-text-color)"/>
                         </div>
                     </div>
                 </div>

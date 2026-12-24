@@ -1,3 +1,5 @@
+import { WritePostData } from "./validators/write-post-validator"
+
 export interface LikePost {
     postId: string,
     userId: string | undefined,
@@ -8,6 +10,11 @@ export interface LikePost {
 export interface GetPostsProps {
     userId: string | undefined,
     page: number,
+    accessToken: string | null | undefined
+}
+
+export interface WritePostProps {
+    writePostRequest: WritePostData,
     accessToken: string | null | undefined
 }
 
