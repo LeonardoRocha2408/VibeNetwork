@@ -58,11 +58,11 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen w-screen bg-[var(--background-color)] overflow-hidden">
+    <div className="flex flex-col items-center justify-center h-screen w-full bg-(--background-color) overflow-hidden">
       <CornerGlow />
       <img src={Logo} className="size-25"/>
-      <h1 className="text-2xl text-[var(--main-text-color)] font-bold mt-2 mb-1">{title}</h1>
-      <p className="text-[var(--secondary-text-color)] text-[13px]">Type your data accounts to continue</p>
+      <h1 className="text-2xl text-(--main-text-color) font-bold mt-2 mb-1">{title}</h1>
+      <p className="text-(--secondary-text-color) text-[13px]">Type your data accounts to continue</p>
 
       <form onSubmit={handleSubmit} className="flex items-center w-[85%] max-w-80 flex-col sm:max-w-96">
         {fields.map((input) => {
@@ -75,7 +75,7 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
                 </label>
 
                 <input
-                    className="border-none focus:outline-none text-[13px] text-[var(--main-text-color)] p-1 w-full"
+                    className="border-none focus:outline-none text-[13px] text-(--main-text-color) p-1 w-full"
                     id={input.id}
                     type={input.type === "password" && passwordVisible[input.id] ? "text" : input.type}
                     value={form[input.id]}
@@ -113,7 +113,7 @@ export default function AuthPage({fields, schema, onSubmit, canSubmit, extra, su
           {submitLabel}
         </button>
       </form>
-      <p className="text-[var(--secondary-text-color)] text-[13px]">{accountExists}</p>
+      <p className="text-(--secondary-text-color) text-[13px]">{accountExists}</p>
     </div>
   );
 }

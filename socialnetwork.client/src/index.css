@@ -17,7 +17,7 @@ body::-webkit-scrollbar,
 }
 
 @utility border-gradient {
-    border: 2px solid transparent;
+    border: 3px solid transparent;
     background:
         linear-gradient(#000, #000) padding-box,
         linear-gradient(to right, #7e22ce, #1d4ed8) border-box
@@ -41,8 +41,11 @@ input:autofill {
 .theme-dark {
     --background-color: #04020c;
     --bottom-bar: #0A0915;
+    --sidebar-background: #0a0817;
     --card-background: #0F0C21;
     --stories-border: linear-gradient(135deg, #493291, #5E40Ef, #1635B1);
+    --component-border: #30245c;
+    --active-item-background: #1b1238;
     --main-text-color: #F2EEFF;
     --secondary-text-color: #75747a;
     --logo-and-button-color: linear-gradient(135deg, #6332FD, #5E40EF, #1635B1);
@@ -53,13 +56,16 @@ input:autofill {
 .theme-light {
     --background-color: #FFFFFF;
     --bottom-bar: #F4F9FF;
-    --card-background: #CDCDCD;
+    --sidebar-background: #ead1f8;
+    --card-background: #ead1f8;
     --stories-border: linear-gradient(135deg, #493291, #5E40Ef, #1635B1);
+    --component-border: #c4b5fd;
+    --active-item-background: #ede9fe;
     --main-text-color: #29204F;
     --secondary-text-color: #70698D;
     --logo-and-button-color: linear-gradient(135deg, #6332FD, #5E40EF, #1635B1);
-    --textarea-background: #FFCAFF;
-    --textarea-border: #FFB4FF;
+    --textarea-background: #faf8ff;
+    --textarea-border: #d8ccff;
 }
 
 .textarea-color {
@@ -83,7 +89,7 @@ input:autofill {
     }
 }
 .app-border {
-    border: 2px solid transparent;
+    border: 3px solid transparent;
     background:
     linear-gradient(var(--card-background), var(--card-background)) padding-box,
     var(--stories-border) border-box;

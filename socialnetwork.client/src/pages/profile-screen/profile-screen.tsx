@@ -67,7 +67,7 @@ export default function ProfileScreen() {
     }
 
     return (
-        <div className="h-screen w-screen overflow-x-hidden">
+        <div className="h-screen w-full overflow-x-hidden">
             
             <div className="flex flex-col items-center">
                 <img src="https://picsum.photos/1200/300" 
@@ -101,9 +101,9 @@ export default function ProfileScreen() {
             </div>
 
 
-            <div className="flex flex-row w-full overflow-x-auto bg-[var(--card-background)]/10 select-none">
+            <div className="flex flex-row w-full overflow-x-auto bg-(--card-background)/10 select-none">
                 {actions.map((action) => (
-                    <span className={`flex-1 text-center text-[var(--main-text-color)]
+                    <span className={`flex-1 text-center text-(--main-text-color)
                         ${activeTab === action.id ? "border-b-2" : ""}`}
                         key={action.id}
                         onClick={() => setActiveTab(action.id)}>
@@ -115,12 +115,12 @@ export default function ProfileScreen() {
             
             {loadPosts && (
                 <div className="flex justify-center py-5">
-                    <div className="w-8 h-8 border-4 border-[var(--secondary-text-color)] border-t-[var(--main-text-color)] rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-4 border-(--secondary-text-color) border-t-(--main-text-color) rounded-full animate-spin" />
                 </div>
             )}
 
             {!hasMorePosts && post.length > 0 && (
-                <p className="text-center text-[var(--secondary-text-color)] py-5">
+                <p className="text-center text-(--secondary-text-color) py-5">
                     No more posts
                 </p>
             )}

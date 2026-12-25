@@ -13,7 +13,7 @@ export default function Navbar() {
     const { user } = useAppState();
 
     return (
-        <div className="flex flex-row fixed inset-x-0 bottom-0 bg-(--bottom-bar)">
+        <div className="flex flex-row fixed inset-x-0 bottom-0 bg-(--bottom-bar) md:hidden">
             {links.map(({to, label, icon: Icon}) => (
                 <NavLink 
                     key={label}

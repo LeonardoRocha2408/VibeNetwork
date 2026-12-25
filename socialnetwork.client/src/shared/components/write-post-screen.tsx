@@ -45,7 +45,7 @@ export default function WritePostScreen({ onClose, isOpen, user, accessToken }: 
 
             <div
                 className="flex flex-row gap-4 text-(--main-text-color) w-full border-b
-                    border-(--secondary-text-color) py-3 px-6"
+                    border-(--textarea-border) py-3 px-6"
                     aria-label="fechar">
 
                 <X size={25} color="var(--main-text-color)" onClick={() => onClose(prev => !prev)}/>
@@ -77,7 +77,7 @@ export default function WritePostScreen({ onClose, isOpen, user, accessToken }: 
             <form className="flex flex-col justify-center mt-6" onSubmit={handleSubmit(submit)}>
                 <textarea
                     className="textarea-color text-(--main-text-color) rounded-[10px] resize-none bg-(--textarea-background)
-                               w-[95%] md:w-4/5 h-60 mx-auto py-3 px-5
+                               w-[90%] md:w-4/5 h-60 mx-auto py-3 px-5
                                focus:outline-none focus:ring-0"
                     placeholder="Write a post..."
                     {...register("content")}
