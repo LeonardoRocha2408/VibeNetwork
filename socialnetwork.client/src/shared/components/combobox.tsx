@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface Options {
     value: number,
@@ -15,6 +15,10 @@ interface ComboboxProps {
 export default function Combobox({options, value, onChange}: ComboboxProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [selected, setSelected] = useState(options[0])
+
+    useEffect(() => {
+        onChange(options[0].value)
+    }, [])
 
     return (
         <div className="rounded-lg bg-(--card-background) text-(--main-text-color)">
