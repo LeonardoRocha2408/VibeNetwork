@@ -1,8 +1,19 @@
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 import Logo from "../../images/logo.png";
 import CornerGlow from "../shared/components/CornerGlow";
+import { useAppState } from "../pages/useAppStore";
 
 export default function PublicLayout() {
+    const { user, session } = useAppState();
+
+    const isAuthenticated =
+        user !== null &&
+        session?.accessToken != null;
+
+    if (isAuthenticated) {
+        return <Navigate to="/" replace />;
+    }
+
     return (
         <div className="relative flex min-h-dvh w-full items-center justify-center overflow-y-auto bg-(--background-color) px-4 py-8">
             <CornerGlow />
