@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Globe, GlobeLock } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface Options {
@@ -25,6 +25,7 @@ export default function Combobox({options, value, onChange}: ComboboxProps) {
             <button 
                 className="inline-flex items-center gap-1 py-0.5 px-2"
                 onClick={() => setIsOpen(prev => !prev)}>
+                {selected.name === "Public" ? <Globe size={18}/> : <GlobeLock size={18}/>} 
                 {selected.name} <ChevronDown size={18} />
             </button>
 
