@@ -39,10 +39,10 @@ input:autofill {
 }
 
 .theme-dark {
-    --background-color: #04020c;
+    --background-color: #0b1120;
     --bottom-bar: #0A0915;
     --sidebar-background: #0a0817;
-    --card-background: #0F0C21;
+    --card-background: #0a0817;
     --stories-border: linear-gradient(135deg, #493291, #5E40Ef, #1635B1);
     --component-border: #30245c;
     --active-item-background: #1b1238;
@@ -56,8 +56,8 @@ input:autofill {
 .theme-light {
     --background-color: #FFFFFF;
     --bottom-bar: #F4F9FF;
-    --sidebar-background: #ead1f8;
-    --card-background: #ead1f8;
+    --sidebar-background: #f8f5fc;
+    --card-background: #f8f5fc;
     --stories-border: linear-gradient(135deg, #493291, #5E40Ef, #1635B1);
     --component-border: #c4b5fd;
     --active-item-background: #ede9fe;
