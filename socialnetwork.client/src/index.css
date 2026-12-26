@@ -24,7 +24,7 @@ body::-webkit-scrollbar,
 }
 
 input {
-    color: white;
+    color: var(--main-text-color);
     background-color: transparent;
 }
 
@@ -32,10 +32,10 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:autofill {
-    -webkit-text-fill-color: white;
-    caret-color: white;
-    -webkit-box-shadow: 0 0 0 1000px #000 inset;
-    box-shadow: 0 0 0 1000px #000 inset;
+    -webkit-text-fill-color: var(--main-text-color);
+    caret-color: var(--main-text-color);
+    -webkit-box-shadow: 0 0 0 1000px var(--background-color) inset;
+    box-shadow: 0 0 0 1000px var(--background-color) inset;
 }
 
 .theme-dark {

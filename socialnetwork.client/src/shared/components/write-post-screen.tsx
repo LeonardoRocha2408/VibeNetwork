@@ -6,6 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { WritePostData, writePostSchema } from "../../pages/home/validators/write-post-validator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { writePost } from "../../pages/home/api";
+import MediaInput from "./media-input";
 
 interface WritePostScreenProps {
     isOpen: boolean;
@@ -60,7 +61,7 @@ export default function WritePostScreen({ onClose, isOpen, user, accessToken }: 
                     alt="User picture"/>
 
                 <div className="flex flex-col py-2 text-center">
-                    <span className="self-baseline text-white">{user?.displayName}</span>
+                    <span className="self-baseline text-(--main-text-color) font-bold">{user?.displayName}</span>
                     
                     <Controller
                         name="visibility"
@@ -74,7 +75,7 @@ export default function WritePostScreen({ onClose, isOpen, user, accessToken }: 
                 </div>
             </div>
 
-            <form className="flex flex-col justify-center mt-6" onSubmit={handleSubmit(submit)}>
+            <form className="flex flex-col items-center justify-center mt-6" onSubmit={handleSubmit(submit)}>
                 <textarea
                     className="textarea-color text-(--main-text-color) rounded-[10px] resize-none bg-(--textarea-background)
                                w-[90%] md:w-4/5 h-60 mx-auto py-3 px-5
@@ -83,7 +84,14 @@ export default function WritePostScreen({ onClose, isOpen, user, accessToken }: 
                     {...register("content")}
                 />
 
-            <input type="file" accept="image/*" placeholder="Imagem" {...register("media")}/>
+                <Controller 
+                    name="media"
+                    control={control}
+                    render={({field}) =>
+                    <MediaInput 
+                        value={field.value}
+                        onChange={field.onChange}/>}
+                />
                 <button type="submit">Enviar para teste</button>
             </form>
         </section>
