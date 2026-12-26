@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import Logo from "../../../images/logo.png";
-import {useAppState} from "../../pages/useAppStore";
+import {useAppState} from "../../useAppStore";
 import { Search, Bell } from "lucide-react";
 
 export default function Header() {

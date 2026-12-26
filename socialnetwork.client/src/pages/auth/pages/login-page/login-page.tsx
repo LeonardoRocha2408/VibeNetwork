@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { login } from "../../api";
 import { loginSchema } from "./login-schema";
-import { useAppState } from "../../../useAppStore";
+import { useAppState } from "../../../../useAppStore";
 
 type LoginValues = z.infer<typeof loginSchema>;
 

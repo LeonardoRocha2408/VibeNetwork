@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { refreshToken } from "../shared/utils/refresh-token";
-import { useAppState } from "../pages/useAppStore";
+import { useAppState } from "../useAppStore";
 
 export default function TokenRefreshManager() {
     const { user, session, login } = useAppState();

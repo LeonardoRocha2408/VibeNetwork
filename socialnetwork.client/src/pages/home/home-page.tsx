@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useAppState } from "../useAppStore";
+import { useAppState } from "../../useAppStore";
 import PostCard from "../../shared/components/post/posts";
 import { getPosts } from "./api";
 import { Post } from "./interfaces";

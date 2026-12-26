@@ -1,6 +1,6 @@
 import {Dispatch, useEffect, SetStateAction} from "react";
 import { X } from "lucide-react";
-import {User} from "../../pages/useAppStore";
+import {User} from "../../useAppStore";
 import Combobox from "./combobox";
 import { Controller, useForm } from "react-hook-form";
 import { WritePostData, writePostSchema } from "../../pages/home/validators/write-post-validator";

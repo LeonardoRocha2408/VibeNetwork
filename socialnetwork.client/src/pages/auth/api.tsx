@@ -1,5 +1,5 @@
 import { parse, z } from "zod";
-import { sessionSchema, userSchema } from "../useAppStore";
+import { sessionSchema, userSchema } from "../../useAppStore";
 
 const authResponseSchema = z.object({
     session: sessionSchema,
