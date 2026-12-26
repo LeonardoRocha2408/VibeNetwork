@@ -7,6 +7,7 @@ import { GuestGuard } from "./routes/GuestGuard";
 import { useAppState } from "./pages/useAppStore";
 import ProtectedLayout from "./routes/ProtectedLayout";
 import ProfileScreen from "./pages/profile-screen/profile-screen";
+import PublicLayout from "./routes/PublicLayout";
 
 export default function App() {
     const { theme } = useAppState();
@@ -16,14 +17,16 @@ export default function App() {
             ${theme === "dark" ? "theme-dark app-background" : "theme-light app-background"} overflow-x-hidden`}>
                 <Routes>
                     <Route element={<GuestGuard />} >
-                        <Route
-                            path="/register_account"
-                            element={<RegisterPage />}
-                        />
-                        <Route
-                            path="/login"
-                            element={<LoginPage />}
-                        />
+                        <Route element={<PublicLayout />}>
+                            <Route
+                                path="/register_account"
+                                element={<RegisterPage />}
+                            />
+                            <Route
+                                path="/login"
+                                element={<LoginPage />}
+                            />
+                        </Route>
                     </Route>
                     
                     <Route element={<RoleGuard allowedRoles={["User", "Admin"]} />}>
