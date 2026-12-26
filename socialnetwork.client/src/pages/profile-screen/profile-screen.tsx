@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from "react";
-import { useAppState } from "../useAppStore"
+import { useAppState } from "../../useAppStore"
 import {followUser, getProfileScreen, getUserPosts} from "./api";
 import {UserProfile} from "./interfaces";
 import {useParams} from "react-router-dom";

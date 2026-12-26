@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useAppState } from "../../pages/useAppStore";
+import { useAppState } from "../../useAppStore";
 import { Home, Bookmark, Users, PanelLeftOpen, PanelLeftClose, Cog, MessageCircle, 
     CircleQuestionMark, SunMoon, Icon } from "lucide-react";
 import { Dispatch, SetStateAction, useState } from "react";

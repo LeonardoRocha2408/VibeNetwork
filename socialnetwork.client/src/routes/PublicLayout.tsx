@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 import Logo from "../../images/logo.png";
 import CornerGlow from "../shared/components/CornerGlow";
-import { useAppState } from "../pages/useAppStore";
+import { useAppState } from "../useAppStore";
 
 export default function PublicLayout() {
     const { user, session } = useAppState();

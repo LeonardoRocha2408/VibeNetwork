@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, RouterProvider, Routes } from "react-router-dom";
-import { useAppState } from "./pages/useAppStore";
+import { useAppState } from "./useAppStore";
 import { router } from "./routes/router";
 
 export default function App() {

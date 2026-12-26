@@ -1,4 +1,4 @@
-import { useAppState } from "../pages/useAppStore";
+import { useAppState } from "../useAppStore";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import TokenRefreshManager from "./TokenRefreshManager";
 import Navbar from "../shared/components/navbar";

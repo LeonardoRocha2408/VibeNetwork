@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { useAppState } from "../../pages/useAppStore";
+import { useAppState } from "../../useAppStore";
 import { Home, User, Search, Icon, MessageCircle } from "lucide-react";
 
 export default function Navbar() {
