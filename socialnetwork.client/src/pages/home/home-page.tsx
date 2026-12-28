@@ -5,6 +5,8 @@ import { getPosts } from "./api";
 import { Post } from "./interfaces";
 import CreatePost from "../../shared/components/create-post-button";
 import WritePostScreen from "../../shared/components/write-post-screen";
+import CommentsPostScreen from "../../shared/components/comments-post-screen";
+import DraggableSheet from "../../shared/draggable-sheet";
 
 export default function HomePage() {
     const { user, session } = useAppState();
@@ -13,6 +15,7 @@ export default function HomePage() {
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
     const [postScreenIsOpen, setOpenWritePostScreen] = useState(false);
+    const [commentsIsOpen, setCommentsIsOpen] = useState<string | null>(null);
 
     useEffect(() => {
         const fetchPosts = async () => {
@@ -32,9 +35,24 @@ export default function HomePage() {
 
     return (
         <div className="h-screen w-full overflow-x-hidden">
-            <PostCard posts={posts} userId={user?.id} accessToken={session?.accessToken}/>
+            <PostCard 
+                posts={posts} 
+                userId={user?.id} 
+                accessToken={session?.accessToken} 
+                setCommentsIsOpen={setCommentsIsOpen}/>
             <CreatePost setOpenWritePostScreen={setOpenWritePostScreen} />
-            <WritePostScreen onClose={setOpenWritePostScreen} isOpen={postScreenIsOpen} user={user} accessToken={session?.accessToken}/>
+            
+            <DraggableSheet onClose={() => setOpenWritePostScreen(false)} isOpen={postScreenIsOpen} >
+                <WritePostScreen 
+                    onClose={setOpenWritePostScreen} 
+                    isOpen={postScreenIsOpen} 
+                    user={user} 
+                    accessToken={session?.accessToken}/>
+            </DraggableSheet>
+
+            <DraggableSheet onClose={() => setCommentsIsOpen(null)} isOpen={commentsIsOpen !== null}>
+                <CommentsPostScreen isOpen={commentsIsOpen} setIsOpen={setCommentsIsOpen}/>
+            </DraggableSheet>
         </div>
     );
 }
