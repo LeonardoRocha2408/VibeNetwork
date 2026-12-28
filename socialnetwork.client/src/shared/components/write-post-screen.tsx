@@ -41,18 +41,7 @@ export default function WritePostScreen({ onClose, isOpen, user, accessToken }: 
 
     return (
         <section
-            className={`fixed inset-0 h-screen w-screen z-999 bg-(--background-color)
-                transition-transform duration-300 ease-out ${isOpen ? "translate-y-0" : "translate-y-full"}`}>
-
-            <div
-                className="flex flex-row gap-4 text-(--main-text-color) w-full border-b
-                    border-(--textarea-border) py-3 px-6"
-                    aria-label="fechar">
-
-                <X size={25} color="var(--main-text-color)" onClick={() => onClose(prev => !prev)}/>
-                <span>New post</span>
-
-            </div>
+            className={`h-full overflow-y-auto bg-(--card-background)`}>
 
             <div className="flex flex-row my-5 mx-3 gap-3">
                 <img

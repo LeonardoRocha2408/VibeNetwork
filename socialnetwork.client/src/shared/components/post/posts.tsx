@@ -1,18 +1,19 @@
-import { useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { Heart, MessageCircle, Repeat2, Icon, Ellipsis } from "lucide-react";
 import { getTimeAgo } from "../../utils/get-time";
-import LikeButton from "./buttons"
+import LikeButton from "./like-post-button"
 import { useNavigate } from "react-router-dom";
 import { Post } from "../../../pages/home/interfaces";
+import CommentsButton from "./comment-post-button";
 
 interface PostProps {
     posts: Post[],
     userId: string | undefined,
-    accessToken: string | null | undefined
+    accessToken: string | null | undefined,
+    setCommentsIsOpen: Dispatch<SetStateAction<string | null>>
 }
 
-
-export default function PostCard({posts, userId, accessToken}: PostProps) {
+export default function PostCard({posts, userId, accessToken, setCommentsIsOpen}: PostProps) {
     const navigate = useNavigate();
     const [like, setLike] = useState<Record<string, boolean>>({});
     const [likeCount, setLikeCount] = useState<Record<string, number>>(() => 
@@ -60,7 +61,7 @@ export default function PostCard({posts, userId, accessToken}: PostProps) {
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <MessageCircle size={20} color="var(--main-text-color)"/>
+                            <CommentsButton setCommentsScreenOpen={setCommentsIsOpen} postId={post.id}/>
                             <span>{post.commentsCount}</span>
                         </div>
 
