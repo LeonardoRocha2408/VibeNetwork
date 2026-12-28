@@ -46,29 +46,27 @@ export default function PostCard({posts, userId, accessToken}: PostProps) {
                         {post.content}
                     </p>
 
-                    <div>
-                        <span className="mr-2">Likes: {likeCount[post.id] ?? post.likesCount}</span>
-                        <span>Comments: {post.commentsCount}</span>
-                    </div>
-
                     <div className="flex items-center justify-between select-none gap-2">
-                        <LikeButton 
-                            isLiked={isLiked ? isLiked : post.alreadyLiked}
-                            userId={userId}
-                            accessToken={accessToken}
-                            post={post}
-                            setLike={setLike}
-                            setLikeCount={setLikeCount}
-                            />
-
-
-                        <div className="flex items-center gap-1">
-                            <MessageCircle size={20} color="var(--main-text-color)"/>
+                        <div className="flex items-center gap-2">
+                            <LikeButton 
+                                isLiked={isLiked ? isLiked : post.alreadyLiked}
+                                userId={userId}
+                                accessToken={accessToken}
+                                post={post}
+                                setLike={setLike}
+                                setLikeCount={setLikeCount}
+                                />
+                            <span>{likeCount[post.id] ?? post.likesCount}</span>
                         </div>
 
-                        <div className="flex items-center gap-1">
-                            <span>0</span>
+                        <div className="flex items-center gap-2">
+                            <MessageCircle size={20} color="var(--main-text-color)"/>
+                            <span>{post.commentsCount}</span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
                             <Repeat2 size={20} color="var(--main-text-color)"/>
+                            <span>0</span>
                         </div>
                     </div>
                 </div>
