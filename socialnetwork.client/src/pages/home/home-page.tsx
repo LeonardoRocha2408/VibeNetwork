@@ -46,7 +46,7 @@ export default function HomePage() {
                 <WritePostScreen 
                     onClose={setOpenWritePostScreen} 
                     isOpen={postScreenIsOpen} 
-                    user={user} 
+                    user={user}
                     accessToken={session?.accessToken}/>
             </DraggableSheet>
 

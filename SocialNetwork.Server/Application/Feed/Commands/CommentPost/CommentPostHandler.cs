@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Neo4j.Driver;
 using SocialNetwork.Server.Constants;
 using SocialNetwork.Server.DTOs;
@@ -13,6 +14,11 @@ public sealed class CommentPostHandler(
 {
     public async Task<PostDto> Handle(CommentPostCommad request, CancellationToken cancellationToken)
     {
+        var displayName = await db.Users
+            .Where(u => u.Id == request.UserId)
+            .Select(u => u.DisplayName)
+            .SingleAsync(cancellationToken);
+
         var comment = new PostScaffold
         {
             Id = Guid.CreateVersion7(),
@@ -46,7 +52,7 @@ public sealed class CommentPostHandler(
             Id = comment.Id,
             AuthorId = comment.AuthorId,
             Content = comment.Content,
-            UserDisplayName = comment.Author.DisplayName,
+            UserDisplayName = displayName,
             PostType = comment.PostType,
             LikesCount = comment.LikesCount,
             CommentsCount = comment.CommentsCount,
