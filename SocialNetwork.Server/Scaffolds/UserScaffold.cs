@@ -11,7 +11,6 @@ public class UserScaffold
     
     [Column("email")]
     public string Email { get; set; } = string.Empty;
-    public int FollowedCount { get; set; }
     
     [Column("display_name")]
     public string DisplayName { get; set; } = string.Empty;
