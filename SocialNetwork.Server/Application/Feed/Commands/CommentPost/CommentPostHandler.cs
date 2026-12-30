@@ -25,8 +25,6 @@ public sealed class CommentPostHandler(
             AuthorId = request.UserId,
             Content = request.Text,
             PostType = PostType.Comment,
-            LikesCount = 0,
-            CommentsCount = 0,
             CreatedAt = DateTimeOffset.UtcNow,
             UpdatedAt = null,
             DeletedAt = null
@@ -54,8 +52,8 @@ public sealed class CommentPostHandler(
             Content = comment.Content,
             UserDisplayName = displayName,
             PostType = comment.PostType,
-            LikesCount = comment.LikesCount,
-            CommentsCount = comment.CommentsCount,
+            LikesCount = 0,
+            CommentsCount = 0,
             CreatedAt = comment.CreatedAt,
         };
     }

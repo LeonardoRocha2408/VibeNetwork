@@ -63,10 +63,6 @@ namespace SocialNetwork.Server.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("author_id");
 
-                    b.Property<int>("CommentsCount")
-                        .HasColumnType("int")
-                        .HasColumnName("coments_count");
-
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -81,12 +77,7 @@ namespace SocialNetwork.Server.Migrations
                         .HasColumnType("datetime(6)")
                         .HasColumnName("deleted_at");
 
-                    b.Property<int>("LikesCount")
-                        .HasColumnType("int")
-                        .HasColumnName("likes_count");
-
                     b.Property<string>("MediaUrl")
-                        .IsRequired()
                         .HasColumnType("longtext")
                         .HasColumnName("media");
 
@@ -144,9 +135,6 @@ namespace SocialNetwork.Server.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)")
                         .HasColumnName("email");
-
-                    b.Property<int>("FollowedCount")
-                        .HasColumnType("int");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
