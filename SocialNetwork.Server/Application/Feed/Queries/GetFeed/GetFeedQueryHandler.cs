@@ -8,24 +8,25 @@ using SocialNetwork.Server.Infrastructure.Persistence;
 using SocialNetwork.Server.Migrations;
 using SocialNetwork.Server.Services;
 using StackExchange.Redis;
+using Superpower.Model;
 
 namespace SocialNetwork.Server.Application.Feed.Queries.GetFeed;
 
 public sealed class GetFeedQueryHandler(
     AppDbContext db,
     IDriver neoDatabase,
-    RedisServices redis) : IRequestHandler<GetFeedQuery, IEnumerable<PostDto>>
+    RedisServices redis) : IRequestHandler<GetFeedQuery, PostDto[]>
 {
-    public async Task<IEnumerable<PostDto>> Handle(GetFeedQuery request, CancellationToken ct)
+    public async Task<PostDto[]> Handle(GetFeedQuery request, CancellationToken ct)
     {
-        var session = neoDatabase.AsyncSession();
+        using var session = neoDatabase.AsyncSession();
 
         // Get all liked posts and followed user
         var cursor = await session.ExecuteReadAsync(async tx =>
         {
             var result = await tx.RunAsync("""
             MATCH (u:User {id: $userId})
-            
+
             CALL {
                 WITH u
                 OPTIONAL MATCH (u)-[:LIKED]->(likedPosts:Post)
@@ -81,91 +82,134 @@ public sealed class GetFeedQueryHandler(
             );
         });
 
-        if (cursor.PopularIds.Length == 0 || cursor.FollowedUsers.Length == 0)
+        var normalPosts = Array.Empty<PostDto>();
+        var feed = Array.Empty<PostDto>();
+
+        if (cursor.PopularIds.Length == 0)
         {
-            var randomPosts = await db.Posts
-                .Where(p => p.PostType != PostType.Comment)
-                .Where(p => p.Visibility != PostVisibility.Private)
-                .OrderByDescending(p => p.CreatedAt)
-                .Skip((request.Page - 1) * request.PageSize)
-                .Take(request.PageSize)
-                .Select(p => new PostDto
-                {
-                    Id = p.Id,
-                    AuthorId = p.AuthorId,
-                    UserDisplayName = p.Author.DisplayName,
-                    CreatedAt = p.CreatedAt,
-                    Content = p.Content,
-                    PostType = p.PostType,
-                    AlreadyLiked = cursor.LikedPosts.Contains(p.Id),
-                    CommentsCount = p.CommentsCount,
-                    LikesCount = p.LikesCount,
-                    PageSize = 20
-                })
-                .ToArrayAsync();
-            return randomPosts;
-        }
-
-        var normalPosts = await db.Posts
-            .Where(p => cursor.FollowedUsers.Contains(p.AuthorId))
-            .Where(p => p.DeletedAt == null)
-            .Skip((request.Page - 1) * request.PageSize)
-            .Take(request.PageSize)
-            .Select(p => new PostDto
+            if (cursor.FollowedUsers.Length == 0) 
             {
-                Id = p.Id,
-                AuthorId = p.AuthorId,
-                UserDisplayName = p.Author.DisplayName,
-                CreatedAt = p.CreatedAt,
-                Content = p.Content,
-                PostType = p.PostType,
-                AlreadyLiked = cursor.LikedPosts.Contains(p.Id),
-                CommentsCount = p.CommentsCount,
-                LikesCount = p.LikesCount,
-                PageSize = 20
-            })
-            .ToArrayAsync(ct);
+                normalPosts = await db.Posts
+                    .Where(p => p.PostType != PostType.Comment)
+                    .Where(p => p.Visibility != PostVisibility.Private)
+                    .OrderByDescending(p => p.CreatedAt)
+                    .Skip((request.Page - 1) * request.PageSize)
+                    .Take(request.PageSize)
+                    .Select(p => new PostDto
+                    {
+                        Id = p.Id,
+                        AuthorId = p.AuthorId,
+                        UserDisplayName = p.Author.DisplayName,
+                        CreatedAt = p.CreatedAt,
+                        Content = p.Content,
+                        AlreadyLiked = cursor.LikedPosts.Contains(p.Id),
+                        PostType = p.PostType,
+                    })
+                    .ToArrayAsync();
+            }
+            else
+            {
+                normalPosts = await db.Posts
+                    .Where(p => cursor.FollowedUsers.Contains(p.AuthorId))
+                    .Where(p => p.DeletedAt == null)
+                    .Skip((request.Page - 1) * request.PageSize)
+                    .Take(request.PageSize)
+                    .Select(p => new PostDto
+                    {
+                        Id = p.Id,
+                        AuthorId = p.AuthorId,
+                        UserDisplayName = p.Author.DisplayName,
+                        CreatedAt = p.CreatedAt,
+                        Content = p.Content,
+                        PostType = p.PostType,
+                        AlreadyLiked = cursor.LikedPosts.Contains(p.Id),
+                    })
+                    .ToArrayAsync(ct);
+            }
+        }
+    
+        if (cursor.PopularIds.Length > 0)
+        {
+            var database = redis.GetDatabase();
+            var popularUserKeys = cursor.PopularIds
+                .Select(userId => (RedisKey)$"popular-user:{userId}:posts")
+                .ToArray();
+
+
+            var entriesByUser = await Task.WhenAll(
+                popularUserKeys.Select(key => 
+                    database.SortedSetRangeByRankWithScoresAsync(
+                        key,
+                        0,
+                        19,
+                        Order.Descending
+                    ))
+            );
+
+            var postEntries = entriesByUser
+                .SelectMany(entries => entries)
+                .OrderByDescending(entrie => entrie.Score)
+                .Take(request.PageSize)
+                .ToArray();
             
-        var database = redis.GetDatabase();
-        var popularUserKeys = cursor.PopularIds
-            .Select(userId => (RedisKey)$"popular-user:{userId}:posts")
-            .ToArray();
+            var postKeys = postEntries
+                .Select(entry => (RedisKey)$"popular-posts:{entry.Element}")
+                .ToArray();
+            
+            var values = await database.StringGetAsync(postKeys);
 
-        if (popularUserKeys.Length == 0) return normalPosts;
+            var posts = values
+                .Where(value => value.HasValue)
+                .Select(value => JsonSerializer.Deserialize<PostDto>(value.ToString()))
+                .Where(post => post is not null)
+                .Select(post => post!)
+                .ToArray();
 
-        var entriesByUser = await Task.WhenAll(
-            popularUserKeys.Select(key => 
-                database.SortedSetRangeByRankWithScoresAsync(
-                    key,
-                    0,
-                    19,
-                    Order.Descending
-                ))
-        );
+            feed = posts.Concat(normalPosts)
+                .Where(post => post is not null)
+                .GroupBy(post => post?.Id)
+                .Select(post => post.First())
+                .ToArray();
+        }
+        var postsIds = (feed.Length == 0 ? normalPosts : feed).Select(p => p?.Id.ToString()).ToArray();
 
-        var postEntries = entriesByUser
-            .SelectMany(entries => entries)
-            .OrderByDescending(entrie => entrie.Score)
-            .Take(request.PageSize)
-            .ToArray();
-        
-        var postKeys = postEntries
-            .Select(entry => (RedisKey)$"popular-posts:{entry.Element}")
-            .ToArray();
-        
-        var values = await database.StringGetAsync(postKeys);
+        var postData = await session.ExecuteReadAsync(async tx =>
+        {
+            var result = await tx.RunAsync("""
+            UNWIND $postIds AS postId
+            MATCH (post:Post {id: postId})
+            CALL {
+                WITH post
+                OPTIONAL MATCH (u:User)-[:LIKED]->(post)
+                RETURN count(DISTINCT u) as likesCount
+            }
 
-        var posts = values
-            .Where(value => value.HasValue)
-            .Select(value => JsonSerializer.Deserialize<PostDto>(value.ToString()))
-            .Where(post => post is not null)
-            .ToArray();
+            CALL {
+                WITH post
+                OPTIONAL MATCH (c:Comment)-[:ON_POST]->(post)
+                RETURN count(DISTINCT c) AS commentsCount
+            }
+            RETURN post.id AS postId, likesCount, commentsCount
+            """, 
+            new { postIds = postsIds });
 
-        var feed = posts.Concat(normalPosts)
-            .Where(post => post is not null)
-            .GroupBy(post => post?.Id)
-            .Select(post => post.First());
+            return await result.ToListAsync(record => new
+            {
+                PostId = Guid.Parse(record["postId"].As<string>()),
+                LikesCount = (int)record["likesCount"].As<long>(),
+                CommentsCount = (int)record["commentsCount"].As<long>()
+            });
+        });
 
-        return feed;
+        var likesByPost = postData.ToDictionary(post => post.PostId);
+        foreach (var post in feed.Length == 0 ? normalPosts : feed)
+        {
+            if (likesByPost.TryGetValue(post.Id, out var data))
+            {
+                post.LikesCount = data.LikesCount;
+                post.CommentsCount = data.CommentsCount;
+            }
+        }
+        return feed.Length == 0 ? normalPosts : feed;
     }
 }

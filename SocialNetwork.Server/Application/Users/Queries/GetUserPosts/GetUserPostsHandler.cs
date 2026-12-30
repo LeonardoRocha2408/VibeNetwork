@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Neo4j.Driver;
 using SocialNetwork.Server.Application.Users.Queries.GetUserPostsQuery;
+using SocialNetwork.Server.Constants;
 using SocialNetwork.Server.DTOs;
 using SocialNetwork.Server.Infrastructure.Persistence;
 
@@ -15,23 +16,36 @@ public sealed class GetUserPostsHandler(
         var counts = await session.ExecuteReadAsync(async tx =>
         {
             var result = await tx.RunAsync("""
-                                           MATCH (u:User {id: $userId})
-                                           MATCH (o:User {id: $ownerId})
-                                           MATCH (u)-[:LIKED]->(p:Post)<-[:CREATED]-(o)
-                                           RETURN p.id AS PostId
+                                           MATCH (owner:User {id: $ownerId})-[:CREATED]->(post:Post)
+
+                                           OPTIONAL MATCH (liker:User)-[:LIKED]->(post)
+                                           WITH post, count(DISTINCT liker) AS likes
+
+                                           OPTIONAL MATCH (viewer:User {id: $userId})-[:LIKED]->(post)
+
+                                           RETURN 
+                                                post.id AS postId,
+                                                likes,
+                                                viewer IS NOT NULL AS alreadyLiked
                                            """, 
                                             new 
                                             {
                                                 userId = request.UserId.ToString(),
                                                 ownerId = request.UserTargetId.ToString()
                                             });
-            var postIds = await result.ToListAsync(record => 
-                record["PostId"].As<string>());
-            return postIds;
+            return await result.ToListAsync(record => new
+            {
+                PostIds = Guid.Parse(record["postId"].As<string>()),
+                Likes = (int)record["likes"].As<long>(),
+                AlreadyLiked = record["alreadyLiked"].As<bool>()
+            });
         });
+        
+        var likesByPosts = counts.ToDictionary(post => post.PostIds);
 
         var posts = await db.Posts
             .Where(p => p.AuthorId == request.UserTargetId)
+            .Where(p => p.PostType != PostType.Comment)
             .OrderByDescending(p => p.CreatedAt)
             .Skip((request.Page - 1) * request.PageSize)
             .Take(request.PageSize)
@@ -42,14 +56,18 @@ public sealed class GetUserPostsHandler(
                 UserDisplayName = p.Author.DisplayName,
                 CreatedAt = p.CreatedAt,
                 Content = p.Content,
-                LikesCount = p.LikesCount
             })
             .ToListAsync(ct);
 
-        foreach (var post in posts)
+        foreach(var post in posts)
         {
-            post.AlreadyLiked = counts.Contains(post.Id.ToString());
+            if (likesByPosts.TryGetValue(post.Id, out var data))
+            {
+                post.LikesCount = data.Likes;
+                post.AlreadyLiked = data.AlreadyLiked;
+            }
         }
+
         return posts;
     }
 }

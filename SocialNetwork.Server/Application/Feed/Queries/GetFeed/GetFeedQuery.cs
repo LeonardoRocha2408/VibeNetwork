@@ -5,4 +5,4 @@ public sealed record GetFeedQuery(
     Guid UserId,
     int Page,
     int PageSize = 20
-) : IRequest<IEnumerable<PostDto>>;
+) : IRequest<PostDto[]>;

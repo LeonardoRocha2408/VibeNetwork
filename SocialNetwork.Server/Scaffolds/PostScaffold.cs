@@ -25,12 +25,6 @@ public sealed class PostScaffold
     [Column("post_type")]
     public PostType PostType { get; set; }
     
-    [Column("likes_count")]
-    public int LikesCount { get; set; }
-    
-    [Column("coments_count")]
-    public int CommentsCount { get; set; }
-    
     [Column("media")]
     public string? MediaUrl { get; set; } = string.Empty;
     

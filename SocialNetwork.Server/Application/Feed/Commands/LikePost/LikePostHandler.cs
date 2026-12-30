@@ -28,14 +28,9 @@ public sealed class LikePostHandler(IDriver neo, AppDbContext db) : IRequestHand
                 );
                 await result.ConsumeAsync();
             });
-
-            await db.Posts
-                .Where(p => p.Id == request.PostId)
-                .ExecuteUpdateAsync(s => s 
-                .SetProperty(p => p.LikesCount, p => p.LikesCount - 1), ct);
-
             return true;
         }
+
         await session.ExecuteWriteAsync(async tx =>
         {
             var result = await tx.RunAsync(
@@ -50,11 +45,6 @@ public sealed class LikePostHandler(IDriver neo, AppDbContext db) : IRequestHand
                 });
             await result.ConsumeAsync();
         });
-
-        await db.Posts
-                .Where(p => p.Id == request.PostId)
-                .ExecuteUpdateAsync(s => s 
-                .SetProperty(p => p.LikesCount, p => p.LikesCount + 1), ct);
 
         return true;
     }
